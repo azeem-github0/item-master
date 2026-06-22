@@ -1,0 +1,551 @@
+{
+	"info": {
+		"_postman_id": "7ae8b3d6-4cc2-4df7-9f7a-fa2d6b38c232",
+		"name": "B2B eCommerce Item Master API Collection",
+		"description": "Postman collection for B2B eCommerce Item Master Module including UOM, GST Master, and Item Master APIs.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Unit Master APIs",
+			"item": [
+				{
+					"name": "Create Unit UOM",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"unitName\": \"Nos\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/units",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"units"
+							]
+						},
+						"description": "Create a new Unit of Measurement (e.g., Nos, Kg, Litre)."
+					},
+					"response": []
+				},
+				{
+					"name": "List All Units",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/units",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"units"
+							]
+						},
+						"description": "Retrieve the list of all Units of Measurement."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Unit by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/units/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"units",
+								"1"
+							]
+						},
+						"description": "Retrieve details of a UOM by its ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Unit",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"unitName\": \"KiloGram\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/units/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"units",
+								"1"
+							]
+						},
+						"description": "Update UOM details by ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Unit",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/units/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"units",
+								"1"
+							]
+						},
+						"description": "Delete a UOM by ID."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "GST Master APIs",
+			"item": [
+				{
+					"name": "Add HSN and GST Rate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hsnCode\": \"8471\",\n  \"gstRate\": 18.00\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/gst",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gst"
+							]
+						},
+						"description": "Create a new HSN Code and GST Rate record in GST Master."
+					},
+					"response": []
+				},
+				{
+					"name": "List All GST Records",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/gst",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gst"
+							]
+						},
+						"description": "List all HSN codes and GST percentages."
+					},
+					"response": []
+				},
+				{
+					"name": "Get GST Record by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/gst/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gst",
+								"1"
+							]
+						},
+						"description": "Get individual GST record details by primary key ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Search by HSN Code (Path Parameter)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/gst/hsn/8471",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gst",
+								"hsn",
+								"8471"
+							]
+						},
+						"description": "Retrieve specific GST details using the HSN Code path variable."
+					},
+					"response": []
+				},
+				{
+					"name": "Search by HSN Code (Query Parameter)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/gst?hsnCode=8471",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gst"
+							],
+							"query": [
+								{
+									"key": "hsnCode",
+									"value": "8471"
+								}
+							]
+						},
+						"description": "Retrieve specific GST details using HSN Code query parameters."
+					},
+					"response": []
+				},
+				{
+					"name": "Update GST Rate",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hsnCode\": \"8471\",\n  \"gstRate\": 12.00\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/gst/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gst",
+								"1"
+							]
+						},
+						"description": "Update the HSN Code or GST Rate of a record by ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete GST Record",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/gst/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"gst",
+								"1"
+							]
+						},
+						"description": "Delete a GST record by ID."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Item Master APIs",
+			"item": [
+				{
+					"name": "Create Item (Product)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"itemCode\": \"ITM001\",\n  \"itemName\": \"Dell Laptop\",\n  \"description\": \"Core i5 Laptop, 16GB RAM, 512GB SSD\",\n  \"unitId\": 1,\n  \"hsnCode\": \"8471\",\n  \"purchasePrice\": 35000.00,\n  \"sellingPrice\": 42000.00,\n  \"stockQty\": 50,\n  \"status\": \"ACTIVE\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/items",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"items"
+							]
+						},
+						"description": "Create a new product. Business logic validates Selling Price >= Purchase Price, unique Item Code, existence of Unit ID and HSN Code, and auto-assigns the GST rate."
+					},
+					"response": []
+				},
+				{
+					"name": "List Items (Paginated)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items?page=0&size=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"items"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "List products with pagination metadata."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Item by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"items",
+								"1"
+							]
+						},
+						"description": "Retrieve product details by primary key ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Item",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"itemCode\": \"ITM001\",\n  \"itemName\": \"Dell Inspiron Laptop\",\n  \"description\": \"Upgraded Core i5 Laptop, 16GB RAM, 1TB SSD\",\n  \"unitId\": 1,\n  \"hsnCode\": \"8471\",\n  \"purchasePrice\": 36000.00,\n  \"sellingPrice\": 43500.00,\n  \"stockQty\": 45,\n  \"status\": \"ACTIVE\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/items/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"items",
+								"1"
+							]
+						},
+						"description": "Update product details. Re-triggers all business logic validations and updates the auto-fetched GST Rate if HSN changes."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Item",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"items",
+								"1"
+							]
+						},
+						"description": "Delete a product by ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Search Items (Keyword)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items/search?keyword=laptop&page=0&size=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"items",
+								"search"
+							],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "laptop"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Search items matching the keyword inside the item code, item name, or description (case-insensitive, paginated)."
+					},
+					"response": []
+				},
+				{
+					"name": "Filter Items by GST Rate",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/items/gst/18.00?page=0&size=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"items",
+								"gst",
+								"18.00"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Filter products by a specific GST rate (e.g. 18.00, 5.00, 0.00)."
+					},
+					"response": []
+				},
+				{
+					"name": "Bulk Excel Import",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/items/import",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"items",
+								"import"
+							]
+						},
+						"description": "Import items in bulk from an Excel file (.xls or .xlsx) using multipart form-data. Performs validation on every row and provides a detailed breakdown of success/failure counts and error logs."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
